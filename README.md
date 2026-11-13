@@ -10,7 +10,7 @@ This is a Kotlin Multiplatform line-by-line transliteration port of [`libm`](htt
 
 ### Porting status
 
-This is an **in-progress port**. The goal is feature parity with the upstream Rust crate while providing a native Kotlin Multiplatform API. Every Kotlin file carries a `// port-lint: source <path>` header naming its upstream Rust counterpart so the AST-distance tool can track provenance.
+Complete 1:1 pure-Kotlin Multiplatform port of [`libm`](https://github.com/rust-lang/libm) across `Float` (`f32`), `Double` (`f64`), `F16` (`f16`), and `F128` (`f128`), including `io.github.kotlinmania.libm.libmhelper.Libm` and canonical per-module math packages under `io.github.kotlinmania.libm.math.*`. Every derived Kotlin file carries a `// port-lint: source <path>` header naming its upstream Rust counterpart.
 
 ---
 
@@ -32,7 +32,7 @@ If more functionality is needed, this crate can also be used directly:
 
 ```toml
 [dependencies]
-libm = "0.2.11"
+libm = "0.2.15"
 ```
 
 [float math functions]: https://doc.rust-lang.org/std/primitive.f32.html
@@ -54,7 +54,7 @@ Usage is under the MIT license, available at
 ### Contribution
 
 Contributions are licensed under both the MIT license and the Apache License,
-Version 2.0, available at <htps://www.apache.org/licenses/LICENSE-2.0>. Unless
+Version 2.0, available at <https://www.apache.org/licenses/LICENSE-2.0>. Unless
 you explicitly state otherwise, any contribution intentionally submitted for
 inclusion in the work by you, as defined in the Apache-2.0 license, shall be
 dual licensed as mentioned, without any additional terms or conditions.
@@ -69,7 +69,7 @@ See [LICENSE.txt](LICENSE.txt) for full details.
 
 ```kotlin
 dependencies {
-    implementation("io.github.kotlinmania:libm-kotlin:0.1.0")
+    implementation("io.github.kotlinmania:libm-kotlin:0.2.16")
 }
 ```
 
@@ -82,17 +82,20 @@ dependencies {
 
 ### Targets
 
-- macOS arm64
-- Linux x64
-- Windows mingw-x64
-- iOS arm64 / simulator-arm64 (Swift export + XCFramework)
+- JVM (21+)
+- Android (API 24+) & Android Native (`arm64`, `x64`)
+- macOS `arm64`
+- iOS `arm64` / `simulator-arm64` (Swift Export + XCFramework)
+- tvOS `arm64` / `simulator-arm64`
+- watchOS `device-arm64` / `simulator-arm64`
+- Linux `x64` / `arm64`
+- Windows `mingw-x64`
 - JS (browser + Node.js)
-- Wasm-JS (browser + Node.js)
-- Android (API 24+)
+- Wasm-JS (browser + Node.js) & Wasm-WASI
 
 ### Porting guidelines
 
-See [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) for translator discipline, port-lint header convention, and Rust → Kotlin idiom mapping.
+See [AGENTS.md](AGENTS.md) and [SWIFT.md](SWIFT.md) for translator discipline, port-lint header convention, and Rust → Kotlin idiom mapping.
 
 ### License
 
