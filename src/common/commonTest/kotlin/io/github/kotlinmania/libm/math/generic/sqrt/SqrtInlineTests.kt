@@ -64,7 +64,7 @@ class SqrtInlineTests {
                 Pair(F16Spec.pi, 0x3f17u.toUShort()),
                 Pair(F16.fromBits(0x70e2u), 0x5640u.toUShort()),
                 Pair(F16.fromBits(0x000fu), 0x13bfu.toUShort()),
-                Pair(F16Spec.infinity, F16Spec.infinity.rawBits),
+                Pair(F16Spec.infinity, F16Spec.infinity.toBits()),
             )
         for ((input, output) in cases) {
             assertBiteq(sqrt(input), F16.fromBits(output))

@@ -68,7 +68,7 @@ internal fun assertBiteq(
 /** Exact IEEE 754 `nextUp` on `F16` matching Rust `f16::next_up`. */
 internal fun f16NextUp(x: F16): F16 {
     if (F16Spec.isNan(x) || x == F16Spec.infinity) return x
-    val bits = x.rawBits.toUInt()
+    val bits = x.toBits().toUInt()
     val abs = bits and 0x7FFFu
     if (abs == 0u) return F16(0x0001u)
     val nextBits = if (bits == abs) bits + 1u else bits - 1u

@@ -277,7 +277,7 @@ internal fun f128ToBits(x: F128): U128 = U128(x.high, x.low)
  * Exact lossless conversion from IEEE 754 binary16 to binary64.
  */
 internal fun f16ToDouble(x: F16): Double {
-    val b = x.rawBits.toInt() and 0xFFFF
+    val b = x.toBits().toInt() and 0xFFFF
     val sign = (b.toULong() shr 15) and 1uL
     val exp = (b ushr 10) and 0x1F
     val mant = b and 0x03FF
@@ -422,7 +422,7 @@ internal object F16Spec : HFloatSpec<F16, Short, UShort, UInt, Float, Int, UInt,
         b: F16,
     ): F16 = doubleToF16(f16ToDouble(a) % f16ToDouble(b))
 
-    override fun neg(a: F16): F16 = F16((a.rawBits.toInt() xor 0x8000).toUShort())
+    override fun neg(a: F16): F16 = F16((a.toBits().toInt() xor 0x8000).toUShort())
 
     override fun ieeeEq(
         a: F16,
@@ -453,16 +453,16 @@ internal object F16Spec : HFloatSpec<F16, Short, UShort, UInt, Float, Int, UInt,
 
     override fun fromI8(v: Byte): F16 = doubleToF16(v.toDouble())
 
-    override fun toBits(x: F16): UShort = x.rawBits
+    override fun toBits(x: F16): UShort = x.toBits()
 
     override fun isNan(x: F16): Boolean {
-        val b = x.rawBits.toInt() and 0x7FFF
+        val b = x.toBits().toInt() and 0x7FFF
         return b > 0x7C00
     }
 
-    override fun isInfinite(x: F16): Boolean = (x.rawBits.toInt() and 0x7FFF) == 0x7C00
+    override fun isInfinite(x: F16): Boolean = (x.toBits().toInt() and 0x7FFF) == 0x7C00
 
-    override fun isSignNegative(x: F16): Boolean = (x.rawBits.toInt() and 0x8000) != 0
+    override fun isSignNegative(x: F16): Boolean = (x.toBits().toInt() and 0x8000) != 0
 
     override fun fromBits(a: UShort): F16 = F16(a)
 

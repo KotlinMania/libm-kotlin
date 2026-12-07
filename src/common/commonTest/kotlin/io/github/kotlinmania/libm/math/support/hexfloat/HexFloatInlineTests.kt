@@ -66,7 +66,7 @@ private fun roundingProperties(s: String): HexFloatParseError? {
             assertEquals(listOf(false, false, false, false), signs)
             assertBiteq(xz1, xd1)
         }
-        if (xn1.rawBits != xd1.rawBits) {
+        if (xn1.toBits() != xd1.toBits()) {
             assertBiteq(xn1, xu1)
         }
     }
@@ -161,7 +161,7 @@ class HexFloatInlineTests {
 
     @Test
     fun testF16() {
-        val f160x1234 = doubleToF16(0x1234.toDouble()).rawBits
+        val f160x1234 = doubleToF16(0x1234.toDouble()).toBits()
         val checks =
             listOf(
                 Pair("0x.1234p+16", f160x1234),
@@ -171,36 +171,36 @@ class HexFloatInlineTests {
                 Pair("0x1234p+0", f160x1234),
                 Pair("0x1234.p+0", f160x1234),
                 Pair("0x1234.0p+0", f160x1234),
-                Pair("0x1.ffcp+15", F16Spec.max.rawBits),
-                Pair("0x1.0p+1", doubleToF16(2.0).rawBits),
-                Pair("0x1.0p+0", F16Spec.one.rawBits),
+                Pair("0x1.ffcp+15", F16Spec.max.toBits()),
+                Pair("0x1.0p+1", doubleToF16(2.0).toBits()),
+                Pair("0x1.0p+0", F16Spec.one.toBits()),
                 Pair("0x1.ffp+8", 0x5ffcu.toUShort()),
                 Pair("+0x1.ffp+8", 0x5ffcu.toUShort()),
                 Pair("0x1p+0", 0x3c00u.toUShort()),
                 Pair("0x1.998p-4", 0x2e66u.toUShort()),
                 Pair("0x1.9p+6", 0x5640u.toUShort()),
-                Pair("0x0.0p0", F16Spec.zero.rawBits),
-                Pair("-0x0.0p0", F16Spec.negZero.rawBits),
-                Pair("0x1.0p0", F16Spec.one.rawBits),
-                Pair("0x1.998p-4", doubleToF16(0.1).rawBits),
-                Pair("-0x1.998p-4", doubleToF16(-0.1).rawBits),
+                Pair("0x0.0p0", F16Spec.zero.toBits()),
+                Pair("-0x0.0p0", F16Spec.negZero.toBits()),
+                Pair("0x1.0p0", F16Spec.one.toBits()),
+                Pair("0x1.998p-4", doubleToF16(0.1).toBits()),
+                Pair("-0x1.998p-4", doubleToF16(-0.1).toBits()),
                 Pair("0x0.123p-12", 0x0123u.toUShort()),
                 Pair("0x1p-24", 0x0001u.toUShort()),
-                Pair("nan", F16Spec.nan.rawBits),
-                Pair("-nan", F16Spec.negNan.rawBits),
-                Pair("inf", F16Spec.infinity.rawBits),
-                Pair("-inf", F16Spec.negInfinity.rawBits),
+                Pair("nan", F16Spec.nan.toBits()),
+                Pair("-nan", F16Spec.negNan.toBits()),
+                Pair("inf", F16Spec.infinity.toBits()),
+                Pair("-inf", F16Spec.negInfinity.toBits()),
             )
         for ((s, exp) in checks) {
             assertNull(roundingProperties(s))
-            val act = hf16(s).rawBits
+            val act = hf16(s).toBits()
             assertEquals(exp, act, "parsing $s")
         }
     }
 
     @Test
     fun testMacrosF16() {
-        assertEquals(0x5ffcu.toUShort(), hf16("0x1.ffp+8").rawBits)
+        assertEquals(0x5ffcu.toUShort(), hf16("0x1.ffp+8").toBits())
     }
 
     @Test
@@ -332,7 +332,7 @@ class HexFloatInlineTests {
 
     @Test
     fun testMacros() {
-        assertEquals(0x5ffcu.toUShort(), hf16("0x1.ffp+8").rawBits)
+        assertEquals(0x5ffcu.toUShort(), hf16("0x1.ffp+8").toBits())
         assertEquals(0x43fff000u, f32ToBits(hf32("0x1.ffep+8")))
         assertEquals(0x407ffe0000000000uL, f64ToBits(hf64("0x1.ffep+8")))
         assertEquals(U128(0x4007ffe000000000uL, 0x0uL), f128ToBits(hf128("0x1.ffep+8")))
@@ -499,7 +499,7 @@ class HexFloatInlineTests {
             val s = hexf16(f)
             val fromS = hf16(s)
             if (F16Spec.isNan(f) && F16Spec.isNan(fromS)) continue
-            assertEquals(f.rawBits, fromS.rawBits)
+            assertEquals(f.toBits(), fromS.toBits())
         }
     }
 

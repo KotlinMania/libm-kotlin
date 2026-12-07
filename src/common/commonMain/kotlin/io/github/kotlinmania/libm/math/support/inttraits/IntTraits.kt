@@ -642,7 +642,7 @@ internal object U64Spec : HIntSpec<ULong, Long, ULong, U128> {
     override fun widen(a: ULong): U128 = U128(0uL, a)
     override fun zeroWiden(a: ULong): U128 = U128(0uL, a)
     override fun widenHi(a: ULong): U128 = U128(a, 0uL)
-    override fun zeroWidenMul(a: ULong, rhs: ULong): U128 = U128(U128.mulHigh64(a, rhs), a * rhs)
+    override fun zeroWidenMul(a: ULong, rhs: ULong): U128 = U128(0uL, a) * U128(0uL, rhs)
     override fun widenMul(a: ULong, rhs: ULong): U128 = zeroWidenMul(a, rhs)
 }
 
