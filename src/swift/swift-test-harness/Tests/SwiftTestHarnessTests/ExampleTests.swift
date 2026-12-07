@@ -114,7 +114,7 @@ struct LibmExportTests {
         let f16Three = MathPkg.sqrt.sqrtf16(x: f16Nine)
         #expect(f16Three.toFloat() == 3.0)
 
-        let f128Sixteen = CorePkg.F128.Companion.shared.fromDouble(value: 16.0)
+        let f128Sixteen = CorePkg.F128.Companion.shared.fromDouble(v: 16.0)
         let f128Four = MathPkg.sqrt.sqrtf128(x: f128Sixteen)
         #expect(f128Four.toDouble() == 4.0)
 
