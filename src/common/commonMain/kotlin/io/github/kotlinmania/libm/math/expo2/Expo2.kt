@@ -3,7 +3,6 @@ package io.github.kotlinmania.libm.math.expo2
 
 import io.github.kotlinmania.libm.math.combineWords
 import io.github.kotlinmania.libm.math.exp.exp
-import io.github.kotlinmania.libm.math.kexpo2.K
 
 // exp(x)/2 for x >= log(DBL_MAX), slightly better than 0.5*exp(x/2)*exp(x/2)
 internal fun expo2(x: Double): Double {

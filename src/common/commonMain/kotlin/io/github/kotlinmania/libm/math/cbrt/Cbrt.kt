@@ -2,13 +2,13 @@
 package io.github.kotlinmania.libm.math.cbrt
 
 import io.github.kotlinmania.libm.math.copysign.copysign
+import io.github.kotlinmania.libm.math.fabs.fabs
 import io.github.kotlinmania.libm.math.fma.fma
 import io.github.kotlinmania.libm.math.support.coldPath
 import io.github.kotlinmania.libm.math.support.env.FpResult
 import io.github.kotlinmania.libm.math.support.env.Round
 import io.github.kotlinmania.libm.math.support.floattraits.F64Spec
 import io.github.kotlinmania.libm.math.support.hexfloat.hf64
-import kotlin.math.abs
 
 /**
  * Compute the cube root of the argument.
@@ -137,14 +137,14 @@ internal fun cbrtRound(x: Double, round: Round): FpResult<Double> {
     dy = (y - y1) - dy
     // the approximation of zz^(1/3) is now y1 + dy, where |dy| < 1/2 ulp(y)
     // (for rounding to nearest)
-    var ady: Double = abs(dy)
+    var ady: Double = fabs(dy)
     // For directed roundings, ady0 is tiny when dy is tiny, or ady0 is near
     // from ulp(1);
     // for rounding to nearest, ady0 is tiny when dy is near from 1/2 ulp(1),
     // or from 3/2 ulp(1).
-    var ady0: Double = abs(ady - off[round.rawValue])
+    var ady0: Double = fabs(ady - off[round.rawValue])
     var ady1: Double =
-        abs(ady - (hf64("0x1p-52") + off[round.rawValue]))
+        fabs(ady - (hf64("0x1p-52") + off[round.rawValue]))
     if (ady0 <
         run {
             val X: Double = hf64("0x1p-75")
@@ -166,9 +166,9 @@ internal fun cbrtRound(x: Double, round: Round): FpResult<Double> {
         y = y1 - dy
         dy = (y1 - y) - dy
         y1 = y
-        ady = abs(dy)
-        ady0 = abs(ady - off[round.rawValue])
-        ady1 = abs(ady - (hf64("0x1p-52") + off[round.rawValue]))
+        ady = fabs(dy)
+        ady0 = fabs(ady - off[round.rawValue])
+        ady1 = fabs(ady - (hf64("0x1p-52") + off[round.rawValue]))
         if (ady0 <
             run {
                 val X: Double = hf64("0x1p-98")
@@ -181,7 +181,7 @@ internal fun cbrtRound(x: Double, round: Round): FpResult<Double> {
             }
         ) {
             coldPath()
-            val azz: Double = abs(zz)
+            val azz: Double = fabs(zz)
             // ~ 0x1.79d15d0e8d59b80000000000000ffc3dp+0
             if (azz ==
                 run {
@@ -299,11 +299,11 @@ internal fun cbrtRound(x: Double, round: Round): FpResult<Double> {
         coldPath()
         var cvt4: ULong = y1.toRawBits().toULong()
         cvt4 = (cvt4 + (164uL shl 15)) and 0xffffffffffff0000uL
-        if (abs((Double.fromBits((cvt4).toLong()) - y1) - dy) <
+        if (fabs((Double.fromBits((cvt4).toLong()) - y1) - dy) <
             run {
                 val X: Double = hf64("0x1p-60")
                 X
-            } || abs(zz) == 1.0
+            } || fabs(zz) == 1.0
         ) {
             cvt3 = (cvt3 + (1uL shl 15)) and 0xffffffffffff0000uL
         }
